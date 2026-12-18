@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ht">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Dax Officiel</title>
+<meta name="description" content="Portfolio and services page for Dax Officiel, a freelancer offering websites, short video editing, social media management and AI-assisted design. Red-to-black gradient with white text, a photo of Dax at his laptop, and buttons that open WhatsApp with a ready message. Available in Haitian Creole, Spanish, English and French.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Layout: single column on phones; hero with photo, 4 service cards, about, 3 steps, closing call to action. One committed dark red-to-black look. */
+  :root{
+    --red:#e10b1f; --deep:#7a0612; --black:#0a0a0a;
+    --text:#ffffff; --muted:rgba(255,255,255,.78); --line:rgba(255,255,255,.16); --card:rgba(255,255,255,.07);
+    --pink:#ff7a86; --wa:#25d366;
+    --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+    --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;
+    background:var(--black) linear-gradient(180deg,var(--red) 0%,var(--deep) 16%,var(--black) 52%,var(--black) 100%) fixed;
+  }
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:rgba(10,10,10,.85)}
+  .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .wrap{max-width:980px;margin:0 auto}
+  header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(10,10,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+  .logo{font-family:var(--display);font-weight:700;letter-spacing:.04em;font-size:1.05rem;white-space:nowrap}
+  .logo b{color:var(--pink);font-weight:700}
+  .lang{display:flex;gap:4px}
+  .lang button{font:inherit;font-size:.78rem;background:none;border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:8px;cursor:pointer;opacity:.8}
+  .lang button.active{background:#fff;color:#111;opacity:1;font-weight:700;border-color:#fff}
+  button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+  .hero{display:grid;gap:34px;align-items:center;grid-template-columns:minmax(0,1fr);padding-block:44px 40px}
+  @media(min-width:820px){.hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding-block:84px 64px}}
+  .tag{display:inline-block;border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:30px;font-size:.82rem;margin-bottom:18px;color:var(--muted)}
+  h1{font-family:var(--display);font-size:clamp(2.3rem,9vw,4.1rem);line-height:1.04;font-weight:700;margin:0 0 18px;text-wrap:balance}
+  h1 span{display:block;color:var(--pink)}
+  .lead{color:var(--muted);font-size:1.08rem;margin:0 0 26px;max-width:520px}
+  .btn{display:inline-block;padding:15px 24px;border-radius:12px;font-weight:700;text-decoration:none;margin:5px 8px 5px 0}
+  .btn-main{background:#fff;color:#a30010}
+  .btn-ghost{border:1px solid rgba(255,255,255,.55);color:#fff}
+
+  .photo{justify-self:center;width:min(100%,360px);aspect-ratio:1;max-width:100%;border-radius:26px;overflow:hidden;position:relative;
+    background:linear-gradient(145deg,var(--red),#2a0207);border:1px solid var(--line);box-shadow:0 0 70px rgba(225,11,31,.45)}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 20%}
+
+  section{padding-block:44px}
+  h2{font-family:var(--display);font-size:clamp(1.6rem,5.5vw,2.3rem);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+  .sub{color:var(--muted);margin:0 0 28px;max-width:600px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;min-width:0}
+  .card h3{font-family:var(--display);font-size:1.15rem;margin:0 0 8px}
+  .card p{color:var(--muted);font-size:.95rem;margin:0 0 18px;flex:1}
+  .card a{color:#fff;font-weight:700;text-decoration:none;border-top:1px solid var(--line);padding-top:14px}
+  .card a:hover{color:var(--pink)}
+  .step-n{font-family:var(--display);font-size:2.2rem;font-weight:700;color:var(--pink);line-height:1;margin-bottom:10px}
+  .card.step p{margin:0}
+
+  .about{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 24px}
+  .about p{color:var(--muted);margin:0 0 14px;max-width:62ch}
+  .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+  .stats div{font-size:.9rem;color:var(--muted)}
+  .stats b{display:block;font-family:var(--display);font-size:1.9rem;color:#fff}
+
+  .cta{text-align:center;border-radius:22px;padding:48px 20px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(225,11,31,.6),rgba(10,10,10,.6))}
+  .cta p{color:var(--muted);margin:0 auto 22px;max-width:480px}
+  .num{color:var(--muted);font-size:.9rem;margin-top:16px}
+
+  footer{text-align:center;color:rgba(255,255,255,.6);font-size:.85rem;padding-block:30px 96px}
+
+  .float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:35;
+    display:flex;align-items:center;gap:8px;background:var(--wa);color:#073b1a;font-weight:700;text-decoration:none;
+    padding:13px 18px;border-radius:40px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+  .float svg{width:20px;height:20px;fill:currentColor}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="gut"><div class="wrap nav">
+    <div class="logo">DAX <b>OFFICIEL</b></div>
+    <div class="lang">
+      <button type="button" data-l="ht" class="active">HT</button>
+      <button type="button" data-l="es">ES</button>
+      <button type="button" data-l="en">EN</button>
+      <button type="button" data-l="fr">FR</button>
+    </div>
+  </div></div>
+</header>
+
+<main>
+  <div class="gut"><div class="wrap hero">
+    <div>
+      <div class="tag" data-i="tag"></div>
+      <h1 data-i="h1"></h1>
+      <p class="lead" data-i="intro"></p>
+      <a class="btn btn-main" data-wa="hello" data-i="cta1" target="_blank" rel="noopener"></a>
+      <a class="btn btn-ghost" href="#services" data-i="cta2"></a>
+    </div>
+    <div class="photo"><img src="dax.jpg" alt="Dax Officiel"></div>
+  </div></div>
+
+  <section id="services"><div class="gut"><div class="wrap">
+    <h2 data-i="sTitle"></h2>
+    <p class="sub" data-i="sSub"></p>
+    <div class="grid">
+      <div class="card"><h3 data-i="s1t"></h3><p data-i="s1p"></p><a data-wa="s1" data-i="ask" target="_blank" rel="noopener"></a></div>
+      <div class="card"><h3 data-i="s2t"></h3><p data-i="s2p"></p><a data-wa="s2" data-i="ask" target="_blank" rel="noopener"></a></div>
+      <div class="card"><h3 data-i="s3t"></h3><p data-i="s3p"></p><a data-wa="s3" data-i="ask" target="_blank" rel="noopener"></a></div>
+      <div class="card"><h3 data-i="s4t"></h3><p data-i="s4p"></p><a data-wa="s4" data-i="ask" target="_blank" rel="noopener"></a></div>
+    </div>
+  </div></div></section>
+
+  <section id="about"><div class="gut"><div class="wrap">
+    <div class="about">
+      <h2 data-i="aTitle"></h2>
+      <p data-i="a1"></p>
+      <p data-i="a2"></p>
+      <p data-i="a3"></p>
+      <div class="stats">
+        <div><b>2+</b><span data-i="st1"></span></div>
+        <div><b>4</b><span data-i="st2"></span></div>
+      </div>
+    </div>
+  </div></div></section>
+
+  <section id="how"><div class="gut"><div class="wrap">
+    <h2 data-i="hTitle"></h2>
+    <p class="sub" data-i="hSub"></p>
+    <div class="grid">
+      <div class="card step"><div class="step-n">1</div><h3 data-i="p1t"></h3><p data-i="p1p"></p></div>
+      <div class="card step"><div class="step-n">2</div><h3 data-i="p2t"></h3><p data-i="p2p"></p></div>
+      <div class="card step"><div class="step-n">3</div><h3 data-i="p3t"></h3><p data-i="p3p"></p></div>
+    </div>
+  </div></div></section>
+
+  <section id="contact"><div class="gut"><div class="wrap">
+    <div class="cta">
+      <h2 data-i="cTitle"></h2>
+      <p data-i="cP"></p>
+      <a class="btn btn-main" data-wa="hello" data-i="cta1" target="_blank" rel="noopener"></a>
+    </div>
+  </div></div></section>
+</main>
+
+<footer class="gut">© <span id="yr"></span> Dax Officiel</footer>
+<a class="float" data-wa="hello" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 .9-2.3.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.2z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+var WHATSAPP = "590690079457";
+
+var T = {
+ ht:{
+  tag:'Paj wèb • Videyo • Rezo sosyal • Design',
+  h1:'Ou gen vizyon an. <span>M ba l fòm.</span>',
+  intro:'Mwen se Dax. Mwen ede biznis, kreyatè ak antreprenè grandi ak paj wèb, videyo ak kontni ki fè moun make rete.',
+  cta1:'Ekri m sou WhatsApp', cta2:'Wè sèvis yo',
+  sTitle:'Sa m ka fè pou ou', sSub:'Chwazi sa w bezwen, klike, epi nou kontinye sou WhatsApp.',
+  s1t:'Paj wèb ak sit wèb', s1p:'Yon paj pwofesyonèl ki prezante biznis ou bèl, ki mache sou telefòn, e ki mennen kliyan nan WhatsApp ou.',
+  s2t:'Edisyon videyo', s2p:'Videyo kout dinamik (Reels, TikTok, Shorts) ak sibtit, bon ritm ak efè ki kenbe moun jiska la fen.',
+  s3t:'Jesyon rezo sosyal', s3p:'Ide, kalandriye piblikasyon ak kontni pou pwofil ou rete aktif e atire nouvo kliyan.',
+  s4t:'Design ak AI', s4p:'Imaj ak design kreye ak entèlijans atifisyèl, men ki pa sanble ak robo. Yo gen pwòp idantite biznis ou.',
+  ask:'Mande sou sa →',
+  aTitle:'Ki moun mwen ye',
+  a1:'Mwen se Dax. Mwen te dekouvri edisyon videyo dinamik, mwen wè ou ka fè lajan avèk sa, e li vin tounen youn nan bagay mwen pi renmen fè.',
+  a2:'Teknoloji ak entèlijans atifisyèl te limen kiryozite m. Mwen se yon moun ki renmen aprann chak jou, e depi plis pase 2 an m ap itilize AI pou kreye kontni.',
+  a3:'Jodi a, mwen mete tout konesans sa yo nan sèvis biznis ou, pou ou parèt pwofesyonèl sou entènèt epi jwenn plis kliyan.',
+  st1:'ane ak AI', st2:'sèvis prensipal',
+  hTitle:'Kijan nou travay', hSub:'Senp, klè, san konplikasyon.',
+  p1t:'Ou ekri m', p1p:'Di m sa w bezwen sou WhatsApp.',
+  p2t:'Nou dakò', p2p:'Mwen eksplike w sa m ap fè, kantite tan ak pri a.',
+  p3t:'Mwen livre', p3p:'Ou jwenn travay la epi nou ajiste si gen bezwen.',
+  cTitle:'Ou pare pou fè biznis ou grandi?', cP:'Ekri m jodi a. Nou pale sou pwojè w epi m di w ki sa ki pi bon pou ou.'
+ },
+ es:{
+  tag:'Páginas web • Video • Redes sociales • Diseño',
+  h1:'Tú tienes la visión. <span>Yo le doy forma.</span>',
+  intro:'Soy Dax. Ayudo a negocios, creadores y emprendedores a crecer con páginas web, videos y contenido que hace que la gente se quede.',
+  cta1:'Escríbeme por WhatsApp', cta2:'Ver servicios',
+  sTitle:'Lo que puedo hacer por ti', sSub:'Elige lo que necesitas, toca y seguimos por WhatsApp.',
+  s1t:'Páginas y sitios web', s1p:'Una página profesional que presenta tu negocio, funciona en el teléfono y lleva a tus clientes directo a tu WhatsApp.',
+  s2t:'Edición de video', s2p:'Videos cortos dinámicos (Reels, TikTok, Shorts) con subtítulos, buen ritmo y efectos que mantienen a la gente hasta el final.',
+  s3t:'Manejo de redes sociales', s3p:'Ideas, calendario de publicaciones y contenido para que tu perfil esté activo y atraiga clientes nuevos.',
+  s4t:'Diseño con IA', s4p:'Imágenes y diseños creados con inteligencia artificial, pero que no parecen de robot. Con la identidad de tu negocio.',
+  ask:'Preguntar por esto →',
+  aTitle:'Quién soy',
+  a1:'Soy Dax. Descubrí la edición de video dinámica, vi que se puede ganar dinero con eso y se volvió una de las cosas que más me gusta hacer.',
+  a2:'La tecnología y la inteligencia artificial despertaron mi curiosidad. Me gusta aprender todos los días y llevo más de 2 años usando IA para crear contenido.',
+  a3:'Hoy pongo todo ese conocimiento al servicio de tu negocio, para que te veas profesional en internet y consigas más clientes.',
+  st1:'años usando IA', st2:'servicios principales',
+  hTitle:'Cómo trabajamos', hSub:'Simple, claro y sin complicaciones.',
+  p1t:'Me escribes', p1p:'Me cuentas lo que necesitas por WhatsApp.',
+  p2t:'Nos ponemos de acuerdo', p2p:'Te explico qué haré, el tiempo y el precio.',
+  p3t:'Entrego', p3p:'Recibes el trabajo y ajustamos lo que haga falta.',
+  cTitle:'¿Listo para hacer crecer tu negocio?', cP:'Escríbeme hoy. Hablamos de tu proyecto y te digo qué es lo mejor para ti.'
+ },
+ en:{
+  tag:'Websites • Video • Social media • Design',
+  h1:'You bring the vision. <span>I give it shape.</span>',
+  intro:'I\'m Dax. I help businesses, creators and entrepreneurs grow with websites, videos and content that makes people stay.',
+  cta1:'Message me on WhatsApp', cta2:'See services',
+  sTitle:'What I can do for you', sSub:'Pick what you need, tap, and we continue on WhatsApp.',
+  s1t:'Websites', s1p:'A professional page that presents your business well, works on phones, and sends customers straight to your WhatsApp.',
+  s2t:'Video editing', s2p:'Dynamic short videos (Reels, TikTok, Shorts) with subtitles, good pacing and effects that keep people watching.',
+  s3t:'Social media management', s3p:'Ideas, posting calendar and content to keep your profile active and attract new customers.',
+  s4t:'AI-powered design', s4p:'Images and designs created with artificial intelligence that don\'t look robotic. Built around your business identity.',
+  ask:'Ask about this →',
+  aTitle:'Who I am',
+  a1:'I\'m Dax. I discovered dynamic video editing, saw that you can earn money with it, and it became one of the things I enjoy most.',
+  a2:'Technology and AI sparked my curiosity. I love learning every day, and I\'ve been using AI to create content for over 2 years.',
+  a3:'Today I put all that knowledge to work for your business, so you look professional online and win more customers.',
+  st1:'years using AI', st2:'main services',
+  hTitle:'How we work', hSub:'Simple, clear, no hassle.',
+  p1t:'You message me', p1p:'Tell me what you need on WhatsApp.',
+  p2t:'We agree', p2p:'I explain what I\'ll do, the timing and the price.',
+  p3t:'I deliver', p3p:'You get the work and we adjust whatever is needed.',
+  cTitle:'Ready to grow your business?', cP:'Message me today. We\'ll talk about your project and I\'ll tell you what works best for you.'
+ },
+ fr:{
+  tag:'Sites web • Vidéo • Réseaux sociaux • Design',
+  h1:'Tu as la vision. <span>Je lui donne forme.</span>',
+  intro:'Je suis Dax. J\'aide les entreprises, les créateurs et les entrepreneurs à grandir avec des sites web, des vidéos et du contenu qui retient l\'attention.',
+  cta1:'Écris-moi sur WhatsApp', cta2:'Voir les services',
+  sTitle:'Ce que je peux faire pour toi', sSub:'Choisis ce dont tu as besoin, touche, et on continue sur WhatsApp.',
+  s1t:'Sites web', s1p:'Une page professionnelle qui présente bien ton entreprise, fonctionne sur téléphone et envoie tes clients directement sur WhatsApp.',
+  s2t:'Montage vidéo', s2p:'Vidéos courtes dynamiques (Reels, TikTok, Shorts) avec sous-titres, bon rythme et effets qui retiennent le public jusqu\'à la fin.',
+  s3t:'Gestion des réseaux sociaux', s3p:'Idées, calendrier de publications et contenu pour garder ton profil actif et attirer de nouveaux clients.',
+  s4t:'Design avec IA', s4p:'Images et designs créés avec l\'intelligence artificielle, mais qui n\'ont pas l\'air robotiques. À l\'image de ton entreprise.',
+  ask:'Demander ce service →',
+  aTitle:'Qui je suis',
+  a1:'Je suis Dax. J\'ai découvert le montage vidéo dynamique, j\'ai vu qu\'on peut gagner de l\'argent avec, et c\'est devenu l\'une des choses que j\'aime le plus faire.',
+  a2:'La technologie et l\'intelligence artificielle ont éveillé ma curiosité. J\'aime apprendre chaque jour et j\'utilise l\'IA pour créer du contenu depuis plus de 2 ans.',
+  a3:'Aujourd\'hui, je mets toutes ces connaissances au service de ton entreprise, pour que tu paraisses professionnel en ligne et trouves plus de clients.',
+  st1:'ans avec l\'IA', st2:'services principaux',
+  hTitle:'Comment on travaille', hSub:'Simple, clair, sans complications.',
+  p1t:'Tu m\'écris', p1p:'Dis-moi ce dont tu as besoin sur WhatsApp.',
+  p2t:'On se met d\'accord', p2p:'J\'explique ce que je ferai, le délai et le prix.',
+  p3t:'Je livre', p3p:'Tu reçois le travail et on ajuste si nécessaire.',
+  cTitle:'Prêt à faire grandir ton entreprise ?', cP:'Écris-moi aujourd\'hui. On parle de ton projet et je te dis ce qui est le mieux pour toi.'
+ }
+};
+
+var HELLO = {
+  ht:'Bonjou Dax Officiel! Mwen vin nan sit wèb ou a e mwen enterese nan sèvis ou yo.\n\nNon mwen: \nBiznis mwen (si gen): \nSa m bezwen: ',
+  es:'¡Hola Dax Officiel! Vi tu página web y me interesan tus servicios.\n\nMi nombre: \nMi negocio (si tengo): \nLo que necesito: ',
+  en:'Hi Dax Officiel! I saw your website and I\'m interested in your services.\n\nMy name: \nMy business (if any): \nWhat I need: ',
+  fr:'Bonjour Dax Officiel ! J\'ai vu ton site web et tes services m\'intéressent.\n\nMon nom : \nMon entreprise (si j\'en ai une) : \nCe dont j\'ai besoin : '
+};
+var ASK = {
+  ht:'Bonjou Dax Officiel! Mwen vin nan sit wèb ou a e mwen enterese nan: ',
+  es:'¡Hola Dax Officiel! Vi tu página web y me interesa: ',
+  en:'Hi Dax Officiel! I saw your website and I\'m interested in: ',
+  fr:'Bonjour Dax Officiel ! J\'ai vu ton site web et je suis intéressé par : '
+};
+var ASK_END = {
+  ht:'\n\nNon mwen: \nBiznis mwen (si gen): \nKèk detay sou sa m bezwen: ',
+  es:'\n\nMi nombre: \nMi negocio (si tengo): \nAlgunos detalles de lo que necesito: ',
+  en:'\n\nMy name: \nMy business (if any): \nSome details about what I need: ',
+  fr:'\n\nMon nom : \nMon entreprise (si j\'en ai une) : \nQuelques détails sur mon besoin : '
+};
+
+function waLink(l, key){
+  var msg = (key === 'hello') ? HELLO[l] : ASK[l] + T[l][key + 't'] + ASK_END[l];
+  return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+}
+
+function setLang(l){
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i]').forEach(function(el){
+    var k = el.getAttribute('data-i');
+    if (k === 'ask' || k === 'cta1' || k === 'cta2') { el.textContent = T[l][k]; }
+    else { el.innerHTML = T[l][k]; }
+  });
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    a.href = waLink(l, a.getAttribute('data-wa'));
+    if (a.classList.contains('float')) { a.lastChild.textContent = ' WhatsApp'; }
+  });
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-l') === l);
+  });
+  try{ localStorage.setItem('lang', l); }catch(e){}
+}
+
+document.querySelectorAll('.lang button').forEach(function(b){
+  b.addEventListener('click', function(){ setLang(b.getAttribute('data-l')); });
+});
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+var saved = 'ht';
+try{ saved = localStorage.getItem('lang') || 'ht'; }catch(e){}
+setLang(T[saved] ? saved : 'ht');
+</script>
+
+</body>
+</html>
